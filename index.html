@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#567e6e">
+<meta name="description" content="ANTHESIS — интерактивный синтезатор с живой 3D-лилией.">
+<title>ANTHESIS — растительный синтезатор</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="instrument" aria-label="ANTHESIS">
+<section class="monitor" aria-label="Поле и синтезатор">
+<div class="viewport">
+<div id="stem-shadow" aria-hidden="true"></div>
+<canvas id="flower" role="img" aria-label="Лилия на мшистом холме"></canvas>
+<div class="hill-foreground" aria-hidden="true"></div>
+<button id="play-area" aria-label="Играть на цветке. Перемещайтесь по цветку для смены нот или используйте клавиши A S D F G H J K"></button>
+<canvas id="pollen-trails" aria-hidden="true"></canvas>
+<div id="scan-reticle" aria-hidden="true"></div>
+<div id="message" role="status"></div>
+</div>
+<svg id="connections" class="connections" aria-hidden="true"></svg>
+<aside class="panels left" aria-label="Звуковые настройки">
+<div class="panel" id="voices"><div class="panel-body"></div></div>
+<div class="panel" id="spectrum"><div class="panel-body"></div></div>
+<div class="panel" id="envelope"><div class="panel-body"></div></div>
+<div class="panel" id="space"><div class="panel-body"></div></div>
+<div class="performance-dock" role="group" aria-label="Исполнение">
+<button id="composition" class="performance-button" type="button" aria-label="Запустить композицию" aria-pressed="false" aria-keyshortcuts="Space"><span class="transport-symbol" aria-hidden="true"></span></button>
+<div id="seed-pattern" class="seed-pattern" role="group" aria-label="Восемь нот секвенсора"></div>
+<button id="sequence" class="performance-button" type="button" aria-label="Запустить или остановить секвенсор" aria-pressed="false"><span class="sequence-symbol" aria-hidden="true"></span></button>
+</div>
+</aside>
+<aside class="panels right" aria-label="Настройки растения">
+<div class="panel scan-panel">
+<button id="scan-switch" type="button" aria-label="Включить рентгеновский режим" aria-pressed="false"><canvas id="scan-preview" width="224" height="224" aria-hidden="true"></canvas></button>
+</div>
+<div class="panel" id="pigment"><div class="panel-body"></div></div>
+<div class="panel" id="bud"><div class="panel-body"></div></div>
+<div class="panel" id="growth"><div class="panel-body"></div></div>
+<div class="panel" id="movement"><div class="panel-body"></div></div>
+</aside>
+</section>
+</main>
+<script id="launch">
+  if (location.protocol === 'file:') {
+    const script = document.createElement('script');
+    script.src = 'js/offline.js';
+    document.body.append(script);
+  } else {
+    import('./js/app.js');
+  }
+</script>
+</body>
+</html>
